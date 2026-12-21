@@ -7,3 +7,4 @@ build/
 dart/pubspec.lock
 *.gem
 target/
+.dart_tool/
