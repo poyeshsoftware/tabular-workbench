@@ -2,7 +2,7 @@
 
 Inspect a stream of parsed records before writing to a database. Keep a count of all bad records and a short, ordered sample of field errors without retaining rejected data. No runtime dependencies.
 
-Add `{:row_contract, "~> 0.2.0"}` to the dependencies in mix.exs.
+Add `{:row_contract, "~> 0.2.1"}` to the dependencies in mix.exs.
 
 ## A stock import
 
@@ -20,7 +20,9 @@ Row numbering starts at 2 to account for the heading. The second data record fai
 
 ## Choosing rules
 
-For a [backgammon](https://boardgammon.com/) practice journal, a pip count of zero can be a valid result. For a [chess](https://boardgammon.com/chess/) tournament file, round numbers usually start at one. Use separate predicates for these columns. Keep player IDs as strings to preserve leading zeros.
+For a [backgammon](https://boardgammon.com/) practice journal, a pip count of zero can be a valid result. For a [chess](https://boardgammon.com/chess/) tournament file, round numbers usually start at one. If you combine both logs into a single value column, use a second column to name the measurement.
+
+Run `mix run examples/practice.exs` to check five synthetic rows. The field checks catch a missing value before the range rule runs. The rule then rejects round zero and a negative pip count. Only the first rejected row appears in the sample, but the totals still include all three failures. Try changing round zero to one and updating the expected counts. No connection to either board is required.
 
 ## Integration details
 
