@@ -1,0 +1,10 @@
+name: sorted_row_diff
+description: Compare two sorted exports lazily by key. Identify additions, removals and edits, with custom equality and checks for duplicate or out-of-order rows.
+version: 0.1.0
+repository: https://github.com/poyeshsoftware/tabular-workbench/tree/main/diff
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+topics:
+  - csv
+  - diff
+  - data-processing

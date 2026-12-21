@@ -4,6 +4,7 @@ Use these tools when two exports disagree, a supplier changes its headings or an
 
 | Task | Tool |
 |---|---|
+| Compare sorted exports in one pass | [Dart sorted_row_diff](diff) |
 | Compare yesterday’s inventory with today’s export | [Python CLI and library](python) |
 | Map inconsistent header names before importing rows | [JavaScript and TypeScript](headers) |
 | Stream large files and reject incomplete records | [PHP and Composer](https://packagist.org/packages/poyeshsoftware/tabular-import) |
