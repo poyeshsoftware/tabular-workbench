@@ -10,6 +10,7 @@ Use these tools when two exports disagree, a supplier changes its headings or an
 | Check required cells and duplicate business keys | [Go](rowcheck) |
 | Profile missing values and numeric ranges | [Dart](dart) |
 | Summarize an iterable by several dimensions | [PHP totals](https://packagist.org/packages/poyeshsoftware/tabular-totals) |
+| Compare rolling averages with missing dates | [.NET 8](daily) |
 | Export only approved columns | [Ruby](ruby) |
 | Identify delimiters without silently guessing ties | [Rust CLI and library](rust) · [crates.io](https://crates.io/crates/dialect-probe) |
 

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <PackageId>Poyesh.Tabular.DailyWindows</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>poyeshsoftware</Authors>
+    <Nullable>enable</Nullable>
+    <Description>Group date-sorted records by calendar day, fill gaps and calculate rolling totals and averages with explicit missing-day counts. Works with CSV imports and database streams on .NET 8.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/poyeshsoftware/tabular-workbench.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>reporting;time-series;aggregation;rolling-average;csv</PackageTags>
+    <PackageProjectUrl>https://github.com/poyeshsoftware/tabular-workbench/tree/main/daily</PackageProjectUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
+    <None Include="README.md" Pack="true" PackagePath="/"/>
+  </ItemGroup>
+</Project>

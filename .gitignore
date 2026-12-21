@@ -8,3 +8,8 @@ dart/pubspec.lock
 *.gem
 target/
 .dart_tool/
+
+daily/obj/
+daily/bin/
+daily/tests/bin/
+daily/tests/obj/
