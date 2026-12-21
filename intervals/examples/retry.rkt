@@ -1,0 +1,12 @@
+#lang racket/base
+(require interval-gaps)
+(define expected (span 0 20))
+(define received (list (span -2 5) (span 3 8) (span 15 25)))
+(for ([b (in-list (coverage-profile expected received))])
+  (define r (band-range b))
+  (printf "[~a,~a) depth ~a\n" (span-start r) (span-end r) (band-depth b)))
+(define requests (retry-plan expected received 3))
+(unless (equal? requests (list (span 8 11) (span 11 14) (span 14 15)))
+  (error 'retry "unexpected request boundaries"))
+(for ([r (in-list requests)])
+  (printf "offset=~a count=~a\n" (span-start r) (- (span-end r) (span-start r))))
