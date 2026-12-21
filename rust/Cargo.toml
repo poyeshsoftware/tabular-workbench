@@ -1,0 +1,9 @@
+[package]
+name = "dialect-probe"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/poyeshsoftware/tabular-workbench"
+description = "Detect a consistent CSV delimiter in a UTF-8 sample and report ambiguous inputs"
+[dependencies]
+csv = "1.3"

@@ -5,3 +5,5 @@ build/
 *.tgz
 .DS_Store
 dart/pubspec.lock
+*.gem
+target/
