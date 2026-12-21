@@ -7,7 +7,7 @@ defmodule RowContract do
   the predicate. Exceptions from predicates propagate to the caller.
   """
   @type rule :: {term(), (term() -> boolean())}
-  @type issue :: {term(), :missing | :invalid} | :not_a_map
+  @type issue :: {:rule, atom()} | {term(), :missing | :invalid} | :not_a_map
   @type result :: {:ok, pos_integer(), map()} | {:error, pos_integer(), [issue()]}
 
   @doc """

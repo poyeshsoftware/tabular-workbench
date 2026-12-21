@@ -4,12 +4,13 @@ defmodule RowContract.MixProject do
   def project do
     [
       app: :row_contract,
-      version: "0.1.0",
+      version: "0.2.0",
       elixir: "~> 1.14",
       description:
-        "Validate parsed maps lazily with named rules, row numbers and bounded error samples",
+        "Check fields and cross-field constraints on lazy streams of maps. Count issues by rule and retain bounded samples without copying rejected values.",
       source_url: "https://github.com/poyeshsoftware/tabular-workbench",
       package: [
+        files: ~w(lib examples mix.exs README.md LICENSE CHANGELOG.md),
         licenses: ["MIT"],
         links: %{
           "Source" => "https://github.com/poyeshsoftware/tabular-workbench/tree/main/contract"
