@@ -1,9 +1,16 @@
 [package]
 name = "dialect-probe"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/poyeshsoftware/tabular-workbench"
-description = "Detect a consistent CSV delimiter in a UTF-8 sample and report ambiguous inputs"
+homepage = "https://github.com/poyeshsoftware/tabular-workbench/tree/main/rust"
+documentation = "https://docs.rs/dialect-probe"
+description = "Detect CSV, TSV and custom delimiters in Rust or from the command line. Inspect ambiguous layouts, find uneven records, and check column counts with streaming reads and JSON reports."
+keywords = ["csv", "tsv", "delimiter", "data-quality", "cli"]
+categories = ["command-line-utilities", "parser-implementations"]
+include = ["src/**", "tests/**", "fixtures/**", "README.md", "LICENSE", "CHANGELOG.md", "Cargo.toml", "Cargo.lock"]
+
 [dependencies]
 csv = "1.3"
+serde_json = "1"

@@ -1,0 +1,3 @@
+region,code;price;currency
+DE,001;12;EUR
+FR,002;13;EUR
