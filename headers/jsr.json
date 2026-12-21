@@ -1,0 +1,7 @@
+{
+  "name": "@poyeshsoftware/csv-header-plan",
+  "version": "0.1.0",
+  "exports": "./index.js",
+  "license": "MIT",
+  "publish": {"include": ["index.js","index.d.ts","README.md","LICENSE","jsr.json"]}
+}

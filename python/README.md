@@ -26,3 +26,13 @@ IDs, spaces and numbers are exact text. The reader accepts a UTF-8 BOM, quoted d
 Added and removed columns appear once as schema changes. Only shared columns count toward changed rows. Ignored columns are omitted even from added and removed records. Both snapshots must fit in memory. Reports can contain private values. Keep them local unless sharing is appropriate.
 
 Run `python -m unittest discover -s python` from the root.
+
+## Example keys for personal logs
+
+For a [backgammon](https://boardgammon.com/) practice journal, compare two exports keyed by session ID and exercise number. Ignore the syncing timestamp. A corrected pip count then appears once under changed fields.
+
+For a [chess](https://boardgammon.com/chess/) tournament archive use event, round and board together. A result corrected after the event will show the original and revised value side by side.
+
+```sh
+tabular-changes old.csv new.csv --key event --key round --key board --format html > corrections.html
+```

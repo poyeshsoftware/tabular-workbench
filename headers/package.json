@@ -1,6 +1,6 @@
 {
   "name": "csv-header-plan",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Resolve spreadsheet headers against aliases and detect conflicting columns before mapping rows",
   "license": "MIT",
   "type": "module",
