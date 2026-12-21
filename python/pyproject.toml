@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tabular-changes"
+version = "0.1.0"
+description = "Reconcile CSV exports by business keys and produce offline HTML or JSON reports"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "poyeshsoftware"}]
+
+[project.scripts]
+tabular-changes = "tabular_changes:main"
+
+[project.urls]
+Repository = "https://github.com/poyeshsoftware/tabular-workbench"
+
+[tool.setuptools]
+py-modules = ["tabular_changes"]

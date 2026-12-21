@@ -1,0 +1,23 @@
+# csv-header-plan
+
+Different suppliers may label a product number SKU, Article ID or Référence. Describe the allowed names once and compile a reusable mapping for each incoming file. Works with parsed row arrays in modern browsers and Node.js, without dependencies.
+
+```sh
+npm install csv-header-plan
+```
+
+```js
+import { planHeaders } from "csv-header-plan";
+const plan = planHeaders(["Stock", "Article-ID", "Notes"], [
+  { name: "sku", aliases: ["Article ID", "Référence"] },
+  { name: "qty", aliases: ["Stock"], optional: true }
+]);
+console.log(plan.unused); // ["Notes"]
+console.log(plan.mapRow(["0", "001", "review"])); // { sku: "001", qty: "0" }
+```
+
+Compare names with Unicode NFKC, trimming and lowercase. Runs of spaces, hyphens and underscores are equivalent. Accents are preserved. Values are passed through unchanged. Use a CSV parser for quoting and multiline fields before calling this library.
+
+Required fields must be present. Missing optional fields are omitted. Blank or duplicate headers, competing aliases and two columns matching one target throw an error. Pass `{strict:true}` as the third argument to reject extra columns. Inspect `plan.indices` for zero-based positions. Every row must have the original header width, including unused cells.
+
+Run `npm test` in a source checkout. MIT licensed.
