@@ -19,6 +19,13 @@ Use these tools when two exports disagree, a supplier changes its headings or an
 | Export only approved columns | [Ruby](ruby) |
 | Identify delimiters without silently guessing ties | [Rust CLI and library](rust) · [crates.io](https://crates.io/crates/dialect-probe) |
 
+## Trace a missing delivery
+
+[Work through a six-record dispatch file](examples/dispatch). Every row has
+the right width, but one batch is missing and another shipped more than
+ordered. The walkthrough includes independent examples for Perl, Racket,
+Elixir, Clojure, Lua and D. Each example includes the expected result.
+
 ## Try a comparison in a minute
 
 From a checkout with Python 3.10 or newer, run
