@@ -4,3 +4,4 @@ build/
 *.egg-info/
 *.tgz
 .DS_Store
+dart/pubspec.lock

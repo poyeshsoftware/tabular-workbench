@@ -8,6 +8,7 @@ Small, independent tools for checking everyday CSV imports. Each runs locally. T
 | Map inconsistent header names before importing rows | [JavaScript and TypeScript](headers) |
 | Stream large files and reject incomplete records | [PHP and Composer](https://packagist.org/packages/poyeshsoftware/tabular-import) |
 | Check required cells and duplicate business keys | [Go](rowcheck) |
+| Profile missing values and numeric ranges | [Dart](dart) |
 
 ## Try a comparison in a minute
 

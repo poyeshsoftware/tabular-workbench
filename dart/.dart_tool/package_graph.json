@@ -1,0 +1,14 @@
+{
+  "roots": [
+    "tabular_profile"
+  ],
+  "packages": [
+    {
+      "name": "tabular_profile",
+      "version": "0.1.0",
+      "dependencies": [],
+      "devDependencies": []
+    }
+  ],
+  "configVersion": 1
+}

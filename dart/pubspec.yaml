@@ -1,0 +1,6 @@
+name: tabular_profile
+version: 0.1.0
+description: Profile parsed table rows with missing counts, numeric coverage and bounded distinct-value tracking.
+repository: https://github.com/poyeshsoftware/tabular-workbench/tree/main/dart
+environment:
+  sdk: '>=3.0.0 <4.0.0'
