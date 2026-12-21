@@ -1,0 +1,32 @@
+#!/usr/bin/env perl
+use strict;
+use warnings;
+use Text::CSV;
+use Text::CSV::WidthCheck;
+use JSON::PP;
+use Getopt::Long qw(GetOptions);
+my ($width, $tab, $help);
+my $limit = 10;
+my $usage = "Usage: csv-width-check [--width N] [--limit N] [--tab] < input.csv\n";
+GetOptions('width=i' => \$width, 'limit=i' => \$limit,
+           'tab' => \$tab, 'help' => \$help) or do { warn $usage; exit 2 };
+if ($help) { print $usage; exit 0 }
+if (@ARGV || $limit < 0 || (defined $width && $width <= 0)) { warn $usage; exit 2 }
+binmode STDIN, ':raw';
+my $csv = Text::CSV->new({binary => 1, auto_diag => 2, sep_char => ($tab ? "\t" : ',')});
+my $start = 1;
+my $report = eval {
+    unless (defined $width) {
+        my $header = $csv->getline(*STDIN) or die "missing header";
+        $width = scalar @$header;
+        $start = 2;
+    }
+    my $check = Text::CSV::WidthCheck->new(width => $width, limit => $limit,
+                                            start => $start, histogram_limit => 16);
+    my $out = $check->scan(sub { $csv->getline(*STDIN) });
+    $out->{histogram} = $check->histogram;
+    $out;
+};
+if ($@) { warn "Cannot read a complete delimited file. Check header, separator and quotes.\n"; exit 2 }
+print JSON::PP->new->canonical->encode($report), "\n";
+exit(($report->{short} || $report->{long}) ? 1 : 0);

@@ -3,3 +3,8 @@ MANIFEST
 LICENSE
 lib/Text/CSV/WidthCheck.pm
 t/check.t
+bin/csv-width-check
+examples/orders.csv
+t/cli.t
+README.md
+examples/audit.pl
