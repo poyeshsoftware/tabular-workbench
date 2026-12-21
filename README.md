@@ -7,6 +7,7 @@ Small, independent tools for checking everyday CSV imports. Each runs locally. T
 | Compare yesterday’s inventory with today’s export | [Python CLI and library](python) |
 | Map inconsistent header names before importing rows | [JavaScript and TypeScript](headers) |
 | Stream large files and reject incomplete records | [PHP and Composer](https://packagist.org/packages/poyeshsoftware/tabular-import) |
+| Check required cells and duplicate business keys | [Go](rowcheck) |
 
 ## Try a comparison in a minute
 
