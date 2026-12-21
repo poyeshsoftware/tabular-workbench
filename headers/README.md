@@ -42,3 +42,29 @@ const games = planHeaders(["White", "Black", "Result"], [
 ], {strict:true});
 games.mapRow(["Rae","Lou","1-0"]);
 ```
+
+## Preview a mapping before you import
+
+A useful import screen can tell the user what will be read and which columns will be left behind. The plan exposes both pieces of information. For the supplier file above the preview should say “Article-ID → sku” and “Stock → qty”. Notes remains unselected.
+
+```js
+const incoming = ["Stock", "Article-ID", "Notes"];
+const preview = Object.entries(plan.indices).map(([field, position]) => ({
+  source: incoming[position],
+  destination: field
+}));
+console.table(preview);
+console.log("Skipped:", plan.unused);
+```
+
+Create a fresh plan for each file. Reusing a plan across files of the same width but different column order can put values under the wrong names. Once the plan is approved, pass each parsed row to the same mapRow function.
+
+| Input problem | Recommended response |
+|---|---|
+| Both SKU and Article ID appear | Ask which column is authoritative. Both match the same field. |
+| Two exported columns differ only in case | Rename one before importing. Normalization makes them identical. |
+| A field is optional but present with an empty cell | Expect an empty string. An absent column would omit the key entirely. |
+| A row is missing its last cell | Check the original file, even if that column was unused. |
+| The same quantity appears as 0 and 000 | Convert it only after deciding what the field represents. Identifiers may need their zeros. |
+
+To test the module locally, run `npm test` in the headers directory. The suite includes a byte-order mark, French accents, duplicate columns, alias collisions and a field named `__proto__`.

@@ -1,6 +1,6 @@
 # Tabular Workbench
 
-Small, independent tools for checking everyday CSV imports. Each runs locally. The examples use fictional inventory records.
+Use these tools when two exports disagree, a supplier changes its headings or an import rejects a file. Each tool runs locally and can be used on its own. The examples use fictional inventory records.
 
 | Task | Tool |
 |---|---|
@@ -11,7 +11,7 @@ Small, independent tools for checking everyday CSV imports. Each runs locally. T
 | Profile missing values and numeric ranges | [Dart](dart) |
 | Summarize an iterable by several dimensions | [PHP totals](https://packagist.org/packages/poyeshsoftware/tabular-totals) |
 | Export only approved columns | [Ruby](ruby) |
-| Identify delimiters without silently guessing ties | [Rust](rust) |
+| Identify delimiters without silently guessing ties | [Rust CLI and library](rust) · [crates.io](https://crates.io/crates/dialect-probe) |
 
 ## Try a comparison in a minute
 
@@ -32,3 +32,16 @@ Use [JSR](https://jsr.io/@poyeshsoftware/csv-header-plan) for the header mapper,
 ## Adapt the examples
 
 For a [backgammon](https://boardgammon.com/) session journal, replace sku and region with session and exercise, and stock with minutes. A [chess](https://boardgammon.com/chess/) tournament might instead use event, round and board as keys, with result as the field to compare. Only use anonymized data in public examples.
+
+## Diagnose a new supplier feed
+
+1. Start with `dialect-probe --json input.csv` to see which separators produce consistent records. If two fit, check the supplier’s column specification.
+2. Review the header plan before importing data. A new field may be harmless. Two aliases for the same required column need an explicit decision.
+3. Check record widths, blank business keys and repeated IDs. A repeated key is only a problem when the full identifying combination repeats.
+4. Compare the accepted export to the previous snapshot and inspect schema changes before acting on row counts.
+
+These steps describe decisions, not a required installation sequence. A PHP application can use the Composer packages directly, while a command-line user can combine the Rust executable and the Python script.
+
+## Contributing an example
+
+Send a minimal synthetic input, your command or function call, the observed result and the expected output. Include the separator, encoding and exact package version. Keep quoted line breaks intact. Never post production exports or access credentials.

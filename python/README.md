@@ -36,3 +36,24 @@ For a [chess](https://boardgammon.com/chess/) tournament archive use event, roun
 ```sh
 tabular-changes old.csv new.csv --key event --key round --key board --format html > corrections.html
 ```
+
+## Investigate a changed value
+
+The included inventory files contain item 001 in two regions. Run the comparison once with only sku as the key. You should get a duplicate-key error. Add region to the key and the two products become distinguishable.
+
+The changed list now contains a single edit when updated is excluded.
+
+```json
+{
+  "key": {"sku": "001", "region": "DE"},
+  "fields": {"stock": {"before": "12", "after": "7"}}
+}
+```
+
+Item 003 in DE was removed and item 004 in DE was added. Neither appears in the changed list. A change to a key itself also looks like a removal and an addition. Pick a stable identifier when you want to track edits to a display name or category.
+
+## Compare schemas before sending a report
+
+Use the columns section in the JSON to spot newly introduced or retired fields. If a vendor renames quantity to stock, these appear as a removed and an added column. Map the names first if they represent the same measure. Ignoring a field that exists in neither input raises an error so a typo cannot silently change the report.
+
+The HTML output is a self-contained file. It needs no server, JavaScript or external assets. Open it locally or archive it with the job that generated it. It escapes field text for display but still contains the underlying values. Exclude private columns before distributing a copy.

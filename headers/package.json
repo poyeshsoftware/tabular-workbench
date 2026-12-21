@@ -1,7 +1,7 @@
 {
   "name": "csv-header-plan",
-  "version": "0.1.1",
-  "description": "Resolve spreadsheet headers against aliases and detect conflicting columns before mapping rows",
+  "version": "0.1.2",
+  "description": "Map CSV headers to a typed import schema with aliases, optional fields, collision detection and an explicit list of unused columns.",
   "license": "MIT",
   "type": "module",
   "exports": {".":{"types":"./index.d.ts","import":"./index.js"}},

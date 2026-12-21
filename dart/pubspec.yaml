@@ -1,6 +1,6 @@
 name: tabular_profile
-version: 0.1.0
-description: Profile parsed table rows with missing counts, numeric coverage and bounded distinct-value tracking.
+version: 0.1.1
+description: Inspect parsed table rows in Dart and Flutter. Track blanks, finite numeric values, ranges and capped distinct counts without retaining whole rows.
 repository: https://github.com/poyeshsoftware/tabular-workbench/tree/main/dart
 environment:
   sdk: '>=3.0.0 <4.0.0'
