@@ -3,11 +3,11 @@
 Different suppliers may label a product number SKU, Article ID or Référence. Describe the allowed names once and compile a reusable mapping for each incoming file. Works with parsed row arrays in modern browsers and Node.js, without dependencies.
 
 ```sh
-npm install csv-header-plan
+npx jsr add @poyeshsoftware/csv-header-plan
 ```
 
 ```js
-import { planHeaders } from "csv-header-plan";
+import { planHeaders } from "@poyeshsoftware/csv-header-plan";
 const plan = planHeaders(["Stock", "Article-ID", "Notes"], [
   { name: "sku", aliases: ["Article ID", "Référence"] },
   { name: "qty", aliases: ["Stock"], optional: true }
