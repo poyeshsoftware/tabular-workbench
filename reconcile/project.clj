@@ -1,4 +1,4 @@
-(defproject org.clojars.poyeshsoftware/reconcile-keys "0.1.0"
+(defproject org.clojars.poyeshsoftware/reconcile-keys "0.2.0"
   :description "Reconcile sequences of maps using composite keys without losing duplicate records"
   :url "https://github.com/poyeshsoftware/tabular-workbench/tree/main/reconcile"
   :license {:name "MIT" :url "https://opensource.org/license/mit"}
