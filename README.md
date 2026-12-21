@@ -4,6 +4,10 @@ Use these tools when two exports disagree, a supplier changes its headings or an
 
 | Task | Tool |
 |---|---|
+| Keep all duplicate rows when comparing snapshots | [Clojure](reconcile) · [Clojars](https://clojars.org/org.clojars.poyeshsoftware/reconcile-keys) |
+| Count invalid records while keeping a small error sample | [Elixir](contract) · [HexDocs](https://row-contract.hexdocs.pm/readme.html) |
+| Find gaps between imported ranges | [Racket](intervals) · [Catalog](https://pkgs.racket-lang.org/package/interval-gaps) |
+| Check the width of parsed records | [Perl source and POD](perl/lib/Text/CSV/WidthCheck.pm) |
 | Compare sorted exports in one pass | [Dart sorted_row_diff](diff) |
 | Compare yesterday’s inventory with today’s export | [Python CLI and library](python) |
 | Map inconsistent header names before importing rows | [JavaScript and TypeScript](headers) |
