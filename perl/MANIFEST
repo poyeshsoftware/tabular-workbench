@@ -1,0 +1,5 @@
+Makefile.PL
+MANIFEST
+LICENSE
+lib/Text/CSV/WidthCheck.pm
+t/check.t
